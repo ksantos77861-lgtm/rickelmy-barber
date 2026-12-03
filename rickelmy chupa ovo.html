@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Rickelmy Barber | Estilo de Respeito</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0b0b0b;
+            color: #fff;
+        }
+
+        /* MENU */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 7%;
+
+            background: rgba(5,5,5,.95);
+            border-bottom: 1px solid #252525;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 90vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            padding: 30px;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.72),
+                    rgba(0,0,0,.9)
+                ),
+                radial-gradient(
+                    circle at center,
+                    #444 0%,
+                    #111 50%,
+                    #000 100%
+                );
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 75px);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #d4af37;
+        }
+
+        .hero p {
+            color: #ccc;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .botao {
+            display: inline-block;
+
+            padding: 15px 30px;
+
+            background: #d4af37;
+            color: #080808;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            border-radius: 6px;
+
+            transition: .3s;
+        }
+
+        .botao:hover {
+            transform: scale(1.05);
+            background: #f0cf50;
+        }
+
+        /* SEÇÕES */
+
+        section {
+            padding: 80px 7%;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .titulo h2 {
+            color: #d4af37;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .titulo p {
+            color: #999;
+        }
+
+        /* CORTES */
+
+        #cortes {
+            background: #111;
+        }
+
+        .cortes {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .corte {
+            background: #1b1b1b;
+            padding: 28px;
+
+            border: 1px solid #292929;
+            border-radius: 10px;
+
+            text-align: center;
+
+            transition: .3s;
+        }
+
+        .corte:hover {
+            transform: translateY(-7px);
+            border-color: #d4af37;
+        }
+
+        .icone {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .corte h3 {
+            margin-bottom: 10px;
+        }
+
+        .corte p {
+            color: #999;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .preco {
+            color: #d4af37;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        /* AGENDAMENTO */
+
+        #agendamento {
+            background: #090909;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+
+            background: #181818;
+
+            padding: 35px;
+
+            border-radius: 12px;
+
+            border: 1px solid #292929;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+
+            background: #0d0d0d;
+            color: white;
+
+            border: 1px solid #333;
+            border-radius: 5px;
+
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #d4af37;
+        }
+
+        form button {
+            width: 100%;
+            border: none;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        #confirmacao {
+            display: none;
+
+            margin-top: 20px;
+            padding: 18px;
+
+            background: #12351d;
+            color: #8ff0a5;
+
+            border-radius: 6px;
+
+            text-align: center;
+        }
+
+        /* LOCALIZAÇÃO */
+
+        #localizacao {
+            background: #111;
+        }
+
+        .local {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+
+            align-items: center;
+        }
+
+        .informacoes {
+            background: #1b1b1b;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .informacoes p {
+            margin: 18px 0;
+            color: #ccc;
+            font-size: 17px;
+        }
+
+        .mapa {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #050505;
+            color: #777;
+        }
+
+        footer span {
+            color: #d4af37;
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 800px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+
+            .cortes {
+                grid-template-columns: 1fr;
+            }
+
+            .local {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<header>
+
+    <div class="logo">
+        ✂ RICKELMY BARBEARIA
+    </div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#cortes">Cortes</a>
+        <a href="#agendamento">Agendar</a>
+        <a href="#localizacao">Localização</a>
+    </nav>
+
+</header>
+
+
+<!-- INÍCIO -->
+
+<section class="hero" id="inicio">
+
+    <div>
+
+        <h1>
+            RICKELMY <span>BARBER</span>
+        </h1>
+
+        <p>
+            Seu estilo. Seu corte. Sua identidade.
+        </p>
+
+        <a href="#agendamento" class="botao">
+            AGENDAR AGORA
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CORTES -->
+
+<section id="cortes">
+
+    <div class="titulo">
+
+        <h2>Nossos Serviços</h2>
+
+        <p>
+            Escolha seu corte e fique no estilo.
+        </p>
+
+    </div>
+
+
+    <div class="cortes">
+
+        <div class="corte">
+            <div class="icone">✂️</div>
+
+            <h3>Degradê</h3>
+
+            <p>
+                Degradê moderno com acabamento profissional.
+            </p>
+
+            <div class="preco">
+                R$ 10,00
+            </div>
+        </div>
+
+
+        <div class="corte">
+            <div class="icone">💈</div>
+
+            <h3>Corte Do Jaca</h3>
+
+            <p>
+                Degradê baixo com acabamento preciso.
+            </p>
+
+            <div class="preco">
+                R$ 10,00
+            </div>
+        </div>
+
+
+        <div class="corte">
+            <div class="icone">🔥</div>
+
+            <h3>Corte Americano</h3>
+
+            <p>
+                Estilo moderno e versátil para qualquer ocasião.
+            </p>
+
+            <div class="preco">
+                R$ 10,00
+            </div>
+        </div>
+
+
+        <div class="corte">
+            <div class="icone">⚡</div>
+
+            <h3>Corte Moicano Curtinho</h3>
+
+            <p>
+                Corte moderno, elegante e combina em qualquer ocasião.
+            </p>
+
+            <div class="preco">
+                R$ 10,00
+            </div>
+        </div>
+
+
+        <div class="corte">
+            <div class="icone">🪒</div>
+
+            <h3>Corte Navalhado</h3>
+
+            <p>
+                Corte com navalha e acabamento detalhado.
+            </p>
+
+            <div class="preco">
+                R$ 10,00
+            </div>
+        </div>
+
+
+        <div class="corte">
+            <div class="icone">👔</div>
+
+            <h3>Corte Social</h3>
+
+            <p>
+                Corte clássico, elegante e alinhado.
+            </p>
+
+            <div class="preco">
+                R$ 10,00
+            </div>
+        </div>
+
+
+        <div class="corte">
+            <div class="icone">🧔</div>
+
+            <h3>Barba</h3>
+
+            <p>
+                Modelagem, contorno e acabamento da barba.
+            </p>
+
+            <div class="preco">
+                R$ 10,00
+            </div>
+        </div>
+
+
+        <div class="corte">
+            <div class="icone">✂️🧔</div>
+
+            <h3>Corte + Barba</h3>
+
+            <p>
+                Corte completo acompanhado de barba.
+            </p>
+
+            <div class="preco">
+                R$ 20,00
+            </div>
+        </div>
+
+
+        <div class="corte">
+            <div class="icone">✨</div>
+
+            <h3>Sobrancelha</h3>
+
+            <p>
+                Acabamento e alinhamento da sobrancelha.
+            </p>
+
+            <div class="preco">
+                R$ 3,00
+            </div>
+        </div>
+
+    </div>s
+
+</section>
+
+
+<!-- AGENDAMENTO -->
+
+<section id="agendamento">
+
+    <div class="titulo">
+
+        <h2>Agende seu horário</h2>
+
+        <p>
+            Reserve seu horário na Barbearia Rickelmy.
+        </p>
+
+    </div>
+
+
+    <form id="formulario">
+
+        <label>Nome completo</label>
+
+        <input
+            type="text"
+            id="nome"
+            placeholder="Digite seu nome"
+            required
+        >
+
+
+        <label>Telefone</label>
+
+        <input
+            type="tel"
+            id="telefone"
+            placeholder="(98) 99999-9999"
+            required
+        >
+
+
+        <label>Serviço</label>
+
+        <select id="servico" required>
+
+            <option value="">
+                Selecione o serviço
+            </option>
+
+            <option>Degradê - R$ 10,00</option>
+            <option>Corte Do Jaca - R$ 10,00</option>
+            <option>Moicano Curtinho - R$ 10,00</option>
+            <option>Corte Americano - R$ 10,00</option>
+            <option>Corte Navalhado - R$ 10,00</option>
+            <option>Corte Social - R$ 10,00</option>
+            <option>Barba - R$ 10,00</option>
+            <option>Corte + Barba - R$ 20,00</option>
+            <option>Sobrancelha - R$ 3,00</option>
+
+        </select>
+
+
+        <label>Data</label>
+
+        <input
+            type="date"
+            id="data"
+            required
+        >
+
+
+        <label>Horário</label>
+
+        <select id="horario" required>
+
+            <option value="">
+                Selecione o horário
+            </option>
+
+            <option>08:00</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            <option>17:00</option>
+            <option>18:00</option>
+            <option>19:00</option>
+
+        </select>
+
+
+        <button class="botao" type="submit">
+            CONFIRMAR AGENDAMENTO
+        </button>
+
+
+        <div id="confirmacao"></div>
+
+    </form>
+
+</section>
+
+
+<!-- LOCALIZAÇÃO -->
+
+<section id="localizacao">
+
+    <div class="titulo">
+
+        <h2>Onde estamos</h2>
+
+        <p>
+            Venha conhecer a Barbearia Rickelmy.
+        </p>
+
+    </div>
+
+
+    <div class="local">
+
+        <div class="informacoes">
+
+            <p>
+                📍 <strong>Endereço</strong><br>
+                Rua da Amizade, nº 24<br>
+                Dondona Soares - Pinheiro/MA
+            </p>
+
+            <p>
+                📞 <strong>Telefone</strong><br>
+                (98) 99999-9999
+            </p>
+
+            <p>
+                🕐 <strong>Horário</strong><br>
+                Segunda a sábado<br>
+                08:00 às 19:00
+            </p>
+
+            <p>
+                💈 <strong>Barbearia Rickelmy</strong><br>
+                Estilo de respeito.
+            </p>
+
+        </div>
+
+
+        <iframe
+            class="mapa"
+            src="https://www.google.com/maps?q=Pinheiro%20Maranhao&output=embed"
+            loading="lazy">
+        </iframe>
+
+    </div>
+
+</section>
+
+
+<!-- RODAPÉ -->
+
+<footer>
+
+    <p>
+        © 2026 <span>Rickelmy Barber</span>
+        — Todos os direitos reservados.
+    </p>
+
+</footer>
+
+
+<script>
+
+    const formulario =
+        document.getElementById("formulario");
+
+    const confirmacao =
+        document.getElementById("confirmacao");
+
+
+    formulario.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        const nome =
+            document.getElementById("nome").value;
+
+        const servico =
+            document.getElementById("servico").value;
+
+        const data =
+            document.getElementById("data").value;
+
+        const horario =
+            document.getElementById("horario").value;
+
+
+        confirmacao.style.display = "block";
+
+
+        confirmacao.innerHTML = `
+            ✅ <strong>Agendamento confirmado!</strong>
+            <br><br>
+
+            Olá, ${nome}!<br>
+
+            Seu horário foi reservado para
+            <strong>${data}</strong>,
+            às <strong>${horario}</strong>.
+
+            <br><br>
+
+            Serviço:
+            <strong>${servico}</strong>
+        `;
+
+
+        formulario.reset();
+
+    });
+
+</script>
+
+</body>
+</html>
